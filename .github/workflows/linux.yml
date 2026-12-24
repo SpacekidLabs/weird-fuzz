@@ -2,14 +2,13 @@ name: Linux
 
 # Builds the Linux (x86_64) VST3 + CLAP and checks the VST3 with pluginval.
 # The archive is kept as a download on the run's page (Actions → Linux → the run → Artifacts).
-# Pushes to linux-build also put it on the "linux-test" pre-release, whose download link works
+# Pushes to main also put it on the "linux-test" pre-release, whose download link works
 # without a GitHub account (for testers on spacekidlabs.com/beta).
 # Built on Ubuntu 22.04 so it runs on distros with glibc 2.35 or newer.
 
 on:
   push:
-    # Not on main while the repository is private: add "main" here when it goes public.
-    branches: ["linux-build"]
+    branches: ["main", "linux-build"]
     tags: ["v*"]
   workflow_dispatch:
 

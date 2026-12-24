@@ -2,15 +2,13 @@ name: Windows
 
 # Builds the Windows (x64) VST3 + CLAP and checks the VST3 with pluginval.
 # The zip is kept as a download on the run's page (Actions → Windows → the run → Artifacts),
-# for testing on Windows before it goes on a release. Pushes to windows-build also put it on the
-# "windows-test" pre-release. The repository is private, so testers get it from spacekidlabs.com/alpha,
-# which fetches it with the site's GitHub token after the alpha password.
+# for testing on Windows before it goes on a release. Pushes to main also put it on the
+# "windows-test" pre-release, whose download link works without a GitHub account (spacekidlabs.com/beta).
 # Unsigned: no code-signing certificate.
 
 on:
   push:
-    # Not on main while the repository is private: add "main" here when it goes public.
-    branches: ["windows-build"]
+    branches: ["main", "windows-build"]
     tags: ["v*"]
   workflow_dispatch:
 
