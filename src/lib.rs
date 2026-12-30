@@ -13,6 +13,7 @@ mod dsp;
 mod editor;
 pub mod fuzz;
 pub mod od;
+mod folders;
 pub mod presets;
 mod settings;
 mod update_check;
