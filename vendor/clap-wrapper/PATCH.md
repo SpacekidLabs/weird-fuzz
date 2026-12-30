@@ -8,8 +8,8 @@ Source: crates.io `clap-wrapper` 0.3.1, unchanged except one line.
 
 `kAudioUnitProperty_ParameterStringFromValue` with a null `inValue` asks for the text of the parameter's current value. The wrapper read the null pointer and crashed the host (`AUParameter.string(fromValue: nil)` does this). It now reads the current value.
 
-## Values after loading (ODD DIODE, 2026-12-24)
+## Values after loading (2026-12-30)
 
-`external/clap-wrapper/src/wrapasauv2.cpp`, `RestoreState`: after a project was loaded the plugin had the right values, but the host still read the ones from before (`AudioUnitGetParameter`). The wrapper keeps its own copy, and it was only refreshed when the plugin asked for a rescan. It is now refreshed as soon as the state is loaded.
+`external/clap-wrapper/src/wrapasauv2.cpp`, `RestoreState`: after a project was loaded the plugin had the right values, but the host still read the ones from before (`AudioUnitGetParameter`). The wrapper keeps its own copy, and it was only refreshed when the plugin asked for a rescan. `readValuesBack()` now copies the values, and only the values, as soon as the state is loaded. It takes the place of the call to `setupParameters` from 2026-12-24, which also emptied the list of parameter groups.
 
-`build.rs` now also watches `external/clap-wrapper/src`. It only watched itself, so a change in the C++ was not compiled when an older build was lying around.
+`build.rs` also watches `external/clap-wrapper/src`. It only watched itself, so a change in the C++ was not compiled when an older build was lying around.
